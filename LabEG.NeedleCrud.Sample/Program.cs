@@ -109,13 +109,10 @@ builder.Services.AddSwaggerGen(options =>
         "LabEG.NeedleCrud.xml",
         "LabEG.NeedleCrud.TestsFixtures.xml"
     ];
-    foreach (string xmlFile in xmlFiles)
+    var xmlPaths = xmlFiles.Select(file => Path.Join(AppContext.BaseDirectory, file));
+    foreach (string xmlPath in xmlPaths.Where(File.Exists))
     {
-        string xmlPath = Path.Join(AppContext.BaseDirectory, xmlFile);
-        if (File.Exists(xmlPath))
-        {
-            options.IncludeXmlComments(xmlPath);
-        }
+        options.IncludeXmlComments(xmlPath);
     }
 });
 
