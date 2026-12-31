@@ -1,4 +1,15 @@
 # Changelog
+<a name="1.0.0"></a>
+## [1.0.0](https://github.com/LabEG/needle-crud/compare/v0.5.1...v1.0.0) (2026-12-31)
+
+### ### 🚀 Features
+
+* target .NET 10 and 11 and resolve CodeQL findings ([6d6e7f9](https://github.com/LabEG/needle-crud/commit/6d6e7f90daf1ac13bc19b01e969d70345d3a50fa))
+
+### Breaking Changes
+
+* target .NET 10 and 11 and resolve CodeQL findings ([6d6e7f9](https://github.com/LabEG/needle-crud/commit/6d6e7f90daf1ac13bc19b01e969d70345d3a50fa))
+
 <a name="0.5.1"></a>
 ## [0.5.1](https://github.com/LabEG/needle-crud/compare/v0.5.0...v0.5.1) (2026-03-05)
 
