@@ -45,7 +45,7 @@ Enhancement suggestions are welcome! Please provide:
 
 ### Prerequisites
 
-- .NET 8.0, 9.0, or 10.0 SDK
+- .NET 11 SDK and the ASP.NET Core 10 runtime to run the test suite on both targets
 - Docker (optional, for running sample application)
 - Your favorite IDE (Visual Studio, Visual Studio Code, or JetBrains Rider)
 
@@ -74,7 +74,7 @@ dotnet run
 
 ```bash
 cd LabEG.NeedleCrud.Benchmarks
-dotnet run -c Release
+dotnet run -c Release --framework net11.0
 ```
 
 ## Coding Standards
@@ -158,7 +158,7 @@ dotnet test /p:CollectCoverage=true
 
 # Run benchmarks (for performance-related changes)
 cd LabEG.NeedleCrud.Benchmarks
-dotnet run -c Release
+dotnet run -c Release --framework net11.0
 ```
 
 All tests must pass before your PR can be merged.

@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/LabEG.NeedleCrud.svg)](https://www.nuget.org/packages/LabEG.NeedleCrud/)
 [![Downloads](https://img.shields.io/nuget/dt/LabEG.NeedleCrud.svg)](https://www.nuget.org/packages/LabEG.NeedleCrud/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 
 **High-performance, lightweight CRUD library for ASP.NET Core** with advanced filtering, sorting, pagination, and eager loading—all through clean, intuitive URL query parameters. No GraphQL complexity, just simple REST with powerful capabilities.
 

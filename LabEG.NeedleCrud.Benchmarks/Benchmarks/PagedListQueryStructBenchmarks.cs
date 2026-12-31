@@ -40,14 +40,14 @@ public class PagedListQueryStructBenchmarks
     public string AccessFilterProperties()
     {
         PagedListQueryFilter filter = new(ComplexFilter.AsSpan());
-        return filter.Property + filter.Value + filter.Method.ToString();
+        return filter.Property + filter.Value + filter.Method;
     }
 
     [Benchmark]
     public string AccessSortProperties()
     {
         PagedListQuerySort sort = new(ComplexSort.AsSpan());
-        return sort.Property + sort.Direction.ToString();
+        return sort.Property + sort.Direction;
     }
 
     [Benchmark]

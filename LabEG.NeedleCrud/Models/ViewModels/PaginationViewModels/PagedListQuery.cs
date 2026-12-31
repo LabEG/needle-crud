@@ -63,12 +63,12 @@ public class PagedListQuery
         // Validate pagination parameters early
         if (pageSize > settings.MaxPageSize)
         {
-            throw new NeedleCrudException($"Page size cannot exceed {settings.MaxPageSize}. Requested: {pageSize ?? PageSize}");
+            throw new NeedleCrudException($"Page size cannot exceed {settings.MaxPageSize}. Requested: {pageSize}");
         }
 
         if (pageNumber < 1)
         {
-            throw new NeedleCrudException($"Page number must be at least 1. Requested: {pageNumber ?? PageNumber}");
+            throw new NeedleCrudException($"Page number must be at least 1. Requested: {pageNumber}");
         }
 
         PageSize = pageSize ?? PageSize;
@@ -109,7 +109,7 @@ public class PagedListQuery
             int commaIndex = filterSpan.IndexOf(',');
             if (commaIndex == -1)
             {
-                filters[count++] = new PagedListQueryFilter(filterSpan);
+                filters[count] = new PagedListQueryFilter(filterSpan);
                 break;
             }
 
@@ -151,7 +151,7 @@ public class PagedListQuery
             int commaIndex = sortSpan.IndexOf(',');
             if (commaIndex == -1)
             {
-                sorts[count++] = new PagedListQuerySort(sortSpan);
+                sorts[count] = new PagedListQuerySort(sortSpan);
                 break;
             }
 

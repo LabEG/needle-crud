@@ -393,11 +393,8 @@ public class CrudDbRepositoryGetPagedTests : IDisposable
         Assert.NotNull(result);
         Assert.True(result.Items.Count > 0);
 
-        // Navigation properties should not be null but not loaded (depending on EF Core behavior)
-        // We can verify they are not explicitly loaded by checking the context entry
-        foreach (Book book in result.Items)
+        foreach (EntityEntry<Book> entry in result.Items.Select(book => _context.Entry(book)))
         {
-            EntityEntry<Book> entry = _context.Entry(book);
             Assert.False(entry.Reference(b => b.Author).IsLoaded, "Author should not be loaded without graph query");
             Assert.False(entry.Reference(b => b.Category).IsLoaded, "Category should not be loaded without graph query");
         }

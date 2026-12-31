@@ -4,6 +4,8 @@ A project for measuring the performance of NeedleCrud library components using [
 
 ## Running Benchmarks
 
+Use `--framework net10.0` or `--framework net11.0` to select the runtime.
+
 ### Running All Benchmarks
 
 ```bash
@@ -13,17 +15,17 @@ dotnet run -c Release --framework net10.0
 ### Running Specific Benchmark
 
 ```bash
-dotnet run -c Release -- --filter *PagedListQuery*
-dotnet run -c Release -- --filter *CrudDbRepository*
-dotnet run -c Release -- --filter *GetPaged*
-dotnet run -c Release -- --filter *GetPagedComponents*
+dotnet run -c Release -f net11.0 -- --filter '*PagedListQuery*'
+dotnet run -c Release -f net11.0 -- --filter '*CrudDbRepository*'
+dotnet run -c Release -f net11.0 -- --filter '*GetPaged*'
+dotnet run -c Release -f net11.0 -- --filter '*GetPagedComponents*'
 ```
 
 ### Running CrudDbRepository Benchmarks
 
 For InMemory benchmarks:
 ```bash
-dotnet run -c Release -- --filter *CrudDbRepository* --framewor net10.0
+dotnet run -c Release -f net10.0 -- --filter '*CrudDbRepository*'
 ```
 
 For PostgreSQL benchmarks (requires a running container):
@@ -37,7 +39,7 @@ docker run -d --name needlecrud-postgres \
   postgres:latest
 
 # Run benchmark
-dotnet run -c Release -- --filter *CrudDbRepository*
+dotnet run -c Release -f net11.0 -- --filter '*CrudDbRepository*'
 
 # Stop PostgreSQL
 docker stop needlecrud-postgres
@@ -56,13 +58,13 @@ Or use the ready-made script:
 
 ```bash
 # Only ParseComplexFilter benchmark
-dotnet run -c Release -- --filter *ParseComplexFilter
+dotnet run -c Release -f net11.0 -- --filter '*ParseComplexFilter'
 
 # Export results to different formats
-dotnet run -c Release -- --exporters json html
+dotnet run -c Release -f net11.0 -- --exporters json html
 
 # Run with specific method
-dotnet run -c Release -- --filter *CrudDbRepository.Create*
+dotnet run -c Release -f net11.0 -- --filter '*CrudDbRepository.Create*'
 ```
 
 ## Available Benchmarks

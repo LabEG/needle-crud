@@ -2,7 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/LabEG.NeedleCrud.svg)](https://www.nuget.org/packages/LabEG.NeedleCrud/)
 [![Downloads](https://img.shields.io/nuget/dt/LabEG.NeedleCrud.svg)](https://www.nuget.org/packages/LabEG.NeedleCrud/)
-[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 
 High-performance CRUD library for ASP.NET Core with advanced filtering, sorting, pagination, and eager loading through URL query parameters.
 
@@ -45,7 +45,7 @@ public class BooksController(ICrudDbService<MyDbContext, Book, Guid> service)
 - ✅ **Pagination with metadata** - `pageSize=20&pageNumber=1`
 - ✅ **Eager loading** - `graph={"author":null,"reviews":null}`
 - ✅ **High performance** - Expression Trees, Span<T>, optimized queries
-- ✅ **Multi-targeting** - .NET 8.0, 9.0, 10.0
+- ✅ **Multi-targeting** - .NET 10.0 and 11.0
 
 ## Usage Examples
 

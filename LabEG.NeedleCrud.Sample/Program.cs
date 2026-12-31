@@ -104,26 +104,18 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Sample API demonstrating NeedleCrud library usage for CRUD operations with advanced filtering, sorting, and pagination"
     });
 
-    // Include XML comments from current project
-    string xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
-    string xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-    if (File.Exists(xmlPath))
+    string[] xmlFiles = [
+        $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml",
+        "LabEG.NeedleCrud.xml",
+        "LabEG.NeedleCrud.TestsFixtures.xml"
+    ];
+    foreach (string xmlFile in xmlFiles)
     {
-        options.IncludeXmlComments(xmlPath);
-    }
-
-    // Include XML comments from LabEG.NeedleCrud library
-    string needleCrudXmlPath = Path.Combine(AppContext.BaseDirectory, "LabEG.NeedleCrud.xml");
-    if (File.Exists(needleCrudXmlPath))
-    {
-        options.IncludeXmlComments(needleCrudXmlPath);
-    }
-
-    // Include XML comments from LabEG.NeedleCrud.TestsFixtures
-    string fixturesXmlPath = Path.Combine(AppContext.BaseDirectory, "LabEG.NeedleCrud.TestsFixtures.xml");
-    if (File.Exists(fixturesXmlPath))
-    {
-        options.IncludeXmlComments(fixturesXmlPath);
+        string xmlPath = Path.Join(AppContext.BaseDirectory, xmlFile);
+        if (File.Exists(xmlPath))
+        {
+            options.IncludeXmlComments(xmlPath);
+        }
     }
 });
 

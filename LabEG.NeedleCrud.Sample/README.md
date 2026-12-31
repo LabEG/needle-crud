@@ -16,7 +16,7 @@ Open **http://localhost:8080** for interactive Swagger UI.
 ## 🏃 Run Locally
 
 ### Prerequisites
-- .NET 8.0 SDK or higher
+- .NET 11 SDK
 
 ### Steps
 
